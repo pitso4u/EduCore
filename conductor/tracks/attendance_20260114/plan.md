@@ -4,7 +4,7 @@
 - [x] Task: Create or Update Attendance Entities and DTOs c58b215
     -   Review `src/modules/attendance/entities` and ensure `AttendanceRecord` is correctly defined.
     -   Create DTOs for `CreateAttendanceBatchDto` and `UpdateAttendanceDto` with class-validator decorators.
-- [ ] Task: Implement Attendance Service Logic
+- [x] Task: Implement Attendance Service Logic ccd51bc
     -   Write unit tests for `AttendanceService`.
     -   Implement `markRegister` method with transactional support for bulk updates.
     -   Implement `getRegister` method to fetch attendance for a specific class and date.
