@@ -1,7 +1,7 @@
 # Plan: Complete the Attendance Recording and Reporting Flow
 
 ## Phase 1: Backend Implementation
-- [ ] Task: Create or Update Attendance Entities and DTOs
+- [x] Task: Create or Update Attendance Entities and DTOs c58b215
     -   Review `src/modules/attendance/entities` and ensure `AttendanceRecord` is correctly defined.
     -   Create DTOs for `CreateAttendanceBatchDto` and `UpdateAttendanceDto` with class-validator decorators.
 - [ ] Task: Implement Attendance Service Logic
