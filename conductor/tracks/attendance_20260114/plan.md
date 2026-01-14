@@ -12,7 +12,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Reporting Engine (Backend)' (Protocol in workflow.md) d228a32
 
 ## Phase 3: Frontend - Daily Register
-- [ ] Task: Create Attendance API Client
+- [x] Task: Create Attendance API Client 62320a5
     -   Implement `attendance.ts` in `src/api` using the Axios instance.
     -   Add React Query hooks for fetching and mutating attendance data.
 - [ ] Task: Build Register UI Component
