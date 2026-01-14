@@ -10,7 +10,7 @@
 - [x] Task: Implement Aggregation Queries c8918d4
     -   Write tests for aggregation logic.
     -   Implement methods in `AttendanceService` to calculate attendance percentages and identify consecutive absences.
-- [ ] Task: Expose Reporting Endpoints
+- [x] Task: Expose Reporting Endpoints e33cda5
     -   Implement `GET /attendance/stats/daily` and `GET /attendance/stats/trends`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Reporting Engine (Backend)' (Protocol in workflow.md)
 
