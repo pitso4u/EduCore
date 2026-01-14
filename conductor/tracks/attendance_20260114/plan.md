@@ -6,13 +6,10 @@
 - [x] Task: Implement Attendance Controller 9d165a7
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Backend Implementation' (Protocol in workflow.md) d046e18
 
-## Phase 2: Reporting Engine (Backend)
+## Phase 2: Reporting Engine (Backend) [checkpoint: d228a32]
 - [x] Task: Implement Aggregation Queries c8918d4
-    -   Write tests for aggregation logic.
-    -   Implement methods in `AttendanceService` to calculate attendance percentages and identify consecutive absences.
 - [x] Task: Expose Reporting Endpoints e33cda5
-    -   Implement `GET /attendance/stats/daily` and `GET /attendance/stats/trends`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Reporting Engine (Backend)' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Reporting Engine (Backend)' (Protocol in workflow.md) d228a32
 
 ## Phase 3: Frontend - Daily Register
 - [ ] Task: Create Attendance API Client
