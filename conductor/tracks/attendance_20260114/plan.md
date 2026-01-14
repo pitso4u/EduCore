@@ -1,17 +1,10 @@
 # Plan: Complete the Attendance Recording and Reporting Flow
 
-## Phase 1: Backend Implementation
+## Phase 1: Backend Implementation [checkpoint: d046e18]
 - [x] Task: Create or Update Attendance Entities and DTOs c58b215
-    -   Review `src/modules/attendance/entities` and ensure `AttendanceRecord` is correctly defined.
-    -   Create DTOs for `CreateAttendanceBatchDto` and `UpdateAttendanceDto` with class-validator decorators.
 - [x] Task: Implement Attendance Service Logic ccd51bc
-    -   Write unit tests for `AttendanceService`.
-    -   Implement `markRegister` method with transactional support for bulk updates.
-    -   Implement `getRegister` method to fetch attendance for a specific class and date.
 - [x] Task: Implement Attendance Controller 9d165a7
-    -   Write e2e tests for Attendance endpoints.
-    -   Implement `POST /attendance/register` and `GET /attendance/register`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Backend Implementation' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Backend Implementation' (Protocol in workflow.md) d046e18
 
 ## Phase 2: Reporting Engine (Backend)
 - [ ] Task: Implement Aggregation Queries
