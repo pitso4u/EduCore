@@ -15,7 +15,7 @@
 - [x] Task: Create Attendance API Client 62320a5
     -   Implement `attendance.ts` in `src/api` using the Axios instance.
     -   Add React Query hooks for fetching and mutating attendance data.
-- [ ] Task: Build Register UI Component
+- [x] Task: Build Register UI Component e77b4e8
     -   Create `RegisterGrid` component with "Mark All Present" functionality.
     -   Implement quick toggle interactions for status changes.
 - [ ] Task: Integrate Register Page
