@@ -160,4 +160,63 @@ describe('AttendanceService', () => {
           expect(result).toEqual(mockRecords);
       });
   });
+
+  describe('getAttendanceTrends', () => {
+    it('should calculate correct stats for a student', async () => {
+      const studentId = 'student-1';
+      const mockRecords = [
+        { status: AttendanceStatus.PRESENT },
+        { status: AttendanceStatus.ABSENT },
+        { status: AttendanceStatus.LATE },
+      ];
+      mockAttendanceRepository.find.mockResolvedValue(mockRecords);
+
+      const stats = await service.getAttendanceTrends(studentId, 30);
+
+      expect(stats.present).toBe(1);
+      expect(stats.absent).toBe(1);
+      expect(stats.late).toBe(1);
+      expect(stats.total).toBe(3);
+      expect(stats.attendanceRate).toBeCloseTo(33.33);
+    });
+  });
+
+  describe('getDailyStats', () => {
+    it('should return daily attendance breakdown', async () => {
+      const date = new Date('2023-10-27');
+      const mockRecords = [
+        { status: AttendanceStatus.PRESENT },
+        { status: AttendanceStatus.PRESENT },
+        { status: AttendanceStatus.ABSENT },
+      ];
+      mockAttendanceRepository.find.mockResolvedValue(mockRecords);
+
+      // @ts-ignore
+      const stats = await service.getDailyStats(date);
+
+      expect(stats.present).toBe(2);
+      expect(stats.absent).toBe(1);
+      expect(stats.total).toBe(3);
+    });
+  });
+
+  describe('getConsecutiveAbsences', () => {
+    it('should identify students with consecutive absences', async () => {
+      const threshold = 2;
+      const mockRecords = [
+        { studentId: 's1', date: new Date('2023-10-27'), status: AttendanceStatus.ABSENT },
+        { studentId: 's1', date: new Date('2023-10-26'), status: AttendanceStatus.ABSENT },
+        { studentId: 's2', date: new Date('2023-10-27'), status: AttendanceStatus.ABSENT },
+        { studentId: 's2', date: new Date('2023-10-26'), status: AttendanceStatus.PRESENT },
+      ];
+      mockAttendanceRepository.find.mockResolvedValue(mockRecords);
+
+      // @ts-ignore
+      const results = await service.getConsecutiveAbsences(threshold);
+
+      expect(results.length).toBe(1);
+      expect(results[0].studentId).toBe('s1');
+      expect(results[0].count).toBe(2);
+    });
+  });
 });

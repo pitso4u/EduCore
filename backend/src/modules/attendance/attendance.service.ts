@@ -85,6 +85,77 @@ export class AttendanceService {
     return this.getClassAttendance(classId, date);
   }
 
+  async getDailyStats(date: Date, classId?: string): Promise<any> {
+    const normalizedDate = new Date(date);
+    normalizedDate.setHours(0, 0, 0, 0);
+
+    const where: any = { date: Equal(normalizedDate) };
+    if (classId) {
+      const students = await this.studentRepository.find({ where: { classId } });
+      if (students.length === 0) return { present: 0, absent: 0, late: 0, excused: 0, total: 0 };
+      where.studentId = In(students.map(s => s.id));
+    }
+
+    const records = await this.attendanceRepository.find({ where });
+
+    return {
+      present: records.filter(r => r.status === AttendanceStatus.PRESENT).length,
+      absent: records.filter(r => r.status === AttendanceStatus.ABSENT).length,
+      late: records.filter(r => r.status === AttendanceStatus.LATE).length,
+      excused: records.filter(r => r.status === AttendanceStatus.EXCUSED).length,
+      total: records.length,
+    };
+  }
+
+  async getConsecutiveAbsences(threshold: number = 3, daysLookback: number = 10): Promise<any[]> {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - daysLookback);
+    
+    // Fetch all absent records in the lookback period
+    const records = await this.attendanceRepository.find({
+      where: {
+        date: Between(startDate, new Date()),
+      },
+      order: { date: 'DESC' },
+    });
+
+    const studentAbsences: Record<string, { count: number; lastDate: Date }> = {};
+    const results: any[] = [];
+
+    // Simple heuristic: count total absences in lookback for each student
+    // and see if they meet the threshold. 
+    // For true "consecutive", we'd need to check dates sequence.
+    
+    // Group records by student
+    const grouped = records.reduce((acc, r) => {
+      if (!acc[r.studentId]) acc[r.studentId] = [];
+      acc[r.studentId].push(r);
+      return acc;
+    }, {} as Record<string, AttendanceRecord[]>);
+
+    for (const [studentId, studentRecords] of Object.entries(grouped)) {
+      let consecutiveCount = 0;
+      // studentRecords are sorted by date DESC
+      for (const r of studentRecords) {
+        if (r.status === AttendanceStatus.ABSENT) {
+          consecutiveCount++;
+        } else if (r.status === AttendanceStatus.PRESENT || r.status === AttendanceStatus.LATE) {
+          // Break on first presence
+          break;
+        }
+      }
+
+      if (consecutiveCount >= threshold) {
+        results.push({
+          studentId,
+          count: consecutiveCount,
+        });
+      }
+    }
+
+    return results;
+  }
+
   async recordAttendance(data: {
     studentId: string;
     date: Date;
