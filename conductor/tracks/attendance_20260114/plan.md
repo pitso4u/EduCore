@@ -8,7 +8,7 @@
     -   Write unit tests for `AttendanceService`.
     -   Implement `markRegister` method with transactional support for bulk updates.
     -   Implement `getRegister` method to fetch attendance for a specific class and date.
-- [ ] Task: Implement Attendance Controller
+- [x] Task: Implement Attendance Controller 9d165a7
     -   Write e2e tests for Attendance endpoints.
     -   Implement `POST /attendance/register` and `GET /attendance/register`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Backend Implementation' (Protocol in workflow.md)
