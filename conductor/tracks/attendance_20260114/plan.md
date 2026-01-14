@@ -18,7 +18,7 @@
 - [x] Task: Build Register UI Component e77b4e8
     -   Create `RegisterGrid` component with "Mark All Present" functionality.
     -   Implement quick toggle interactions for status changes.
-- [ ] Task: Integrate Register Page
+- [x] Task: Integrate Register Page 83eb7de
     -   Create `AttendanceRegister` page route.
     -   Connect UI to API hooks and handle loading/error states.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Frontend - Daily Register' (Protocol in workflow.md)
