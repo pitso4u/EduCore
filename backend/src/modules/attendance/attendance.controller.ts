@@ -41,6 +41,23 @@ export class AttendanceController {
     return this.attendanceService.getRegister(classId, new Date(date));
   }
 
+  @Get('stats/daily')
+  @ApiOperation({ summary: 'Get daily attendance statistics' })
+  async getDailyStats(
+    @Query('date') date: string,
+    @Query('classId') classId?: string,
+  ) {
+    return this.attendanceService.getDailyStats(new Date(date), classId);
+  }
+
+  @Get('stats/trends')
+  @ApiOperation({ summary: 'Get students with consecutive absences' })
+  async getConsecutiveTrends(
+    @Query('threshold') threshold?: number,
+  ) {
+    return this.attendanceService.getConsecutiveAbsences(threshold ? Number(threshold) : undefined);
+  }
+
   @Post('records')
   @ApiOperation({ summary: 'Record attendance' })
   async recordAttendance(@Body() data: any, @Request() req) {

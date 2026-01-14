@@ -12,6 +12,8 @@ describe('AttendanceController (e2e)', () => {
   const mockAttendanceService = {
     markRegister: jest.fn().mockResolvedValue([{ id: '1', status: 'PRESENT' }]),
     getRegister: jest.fn().mockResolvedValue([{ id: '1', status: 'PRESENT' }]),
+    getDailyStats: jest.fn(),
+    getConsecutiveAbsences: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -80,6 +82,26 @@ describe('AttendanceController (e2e)', () => {
       .then((response) => {
           expect(Array.isArray(response.body)).toBe(true);
           expect(mockAttendanceService.getRegister).toHaveBeenCalled();
+      });
+  });
+
+  it('/attendance/stats/daily (GET)', () => {
+    mockAttendanceService.getDailyStats = jest.fn().mockResolvedValue({ total: 10 });
+    return request(app.getHttpServer())
+      .get('/attendance/stats/daily?date=2023-10-27')
+      .expect(200)
+      .then((response) => {
+          expect(response.body.total).toBe(10);
+      });
+  });
+
+  it('/attendance/stats/trends (GET)', () => {
+    mockAttendanceService.getConsecutiveAbsences = jest.fn().mockResolvedValue([]);
+    return request(app.getHttpServer())
+      .get('/attendance/stats/trends')
+      .expect(200)
+      .then((response) => {
+          expect(Array.isArray(response.body)).toBe(true);
       });
   });
 });
